@@ -1,0 +1,19 @@
+# 论文解析可选增强依赖（papers/ 模块）
+#
+# 说明：papers/parser.py 采用三级降级链 MinerU → unstructured → pypdf。
+# pypdf 已在 requirements.txt 中作为必装兜底；以下两者是可选增强，装了能获得
+# 更好的版面/公式/表格还原质量，不装也能用 pypdf 跑通全流程。
+#
+# 安装（按需二选一或都装）：
+#   pip install -r requirements-papers.txt
+#
+# 注意：
+# 1. MinerU 依赖较重（torch 等），建议单独建环境；
+# 2. unstructured 的 PDF 分区需要额外系统库（poppler 等），见其官方文档。
+
+# 方案 A：unstructured（版面分区 + 段落重建）
+unstructured>=0.15
+
+# 方案 B：MinerU（版面/公式/表格还原，产出 Markdown）
+# 建议使用官方 magic-pdf 包或其命令行工具，依赖版本以官方为准：
+# magic-pdf[full]>=0.8
